@@ -31,23 +31,31 @@ export class OutlookService {
   }
 
   async disconnectProvider(): Promise<void> {
-    // Mock implementation
     console.log('Outlook disconnected');
   }
 
   async checkConnection(): Promise<boolean> {
-    // Mock implementation
     return false;
   }
 
   async getCalendarEvents(): Promise<OutlookEvent[]> {
-    // Mock implementation
     return [];
   }
 
   async createCalendarEvent(event: Partial<OutlookEvent>): Promise<OutlookEvent> {
-    // Mock implementation
     return { id: '1', subject: 'Mock Event', start: { dateTime: '', timeZone: '' }, end: { dateTime: '', timeZone: '' } };
+  }
+
+  static async getOutlookConnection() {
+    return null;
+  }
+
+  static async connectOutlook() {
+    return { success: false, error: 'Not implemented' };
+  }
+
+  static async disconnectOutlook() {
+    return { success: false, error: 'Not implemented' };
   }
 }
 

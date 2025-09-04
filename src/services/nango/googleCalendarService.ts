@@ -31,23 +31,31 @@ export class GoogleCalendarService {
   }
 
   async disconnectProvider(): Promise<void> {
-    // Mock implementation
     console.log('Google Calendar disconnected');
   }
 
   async checkConnection(): Promise<boolean> {
-    // Mock implementation
     return false;
   }
 
   async getCalendarEvents(): Promise<CalendarEvent[]> {
-    // Mock implementation
     return [];
   }
 
   async createCalendarEvent(event: Partial<CalendarEvent>): Promise<CalendarEvent> {
-    // Mock implementation
     return { id: '1', summary: 'Mock Event', start: {}, end: {} } as CalendarEvent;
+  }
+
+  static async getGoogleCalendarConnection() {
+    return null;
+  }
+
+  static async connectGoogleCalendar() {
+    return { success: false, error: 'Not implemented' };
+  }
+
+  static async disconnectGoogleCalendar() {
+    return { success: false, error: 'Not implemented' };
   }
 }
 
