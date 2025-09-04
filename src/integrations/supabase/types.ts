@@ -7,260 +7,120 @@ export type Json =
   | Json[]
 
 export type Database = {
-  // Allows to automatically instanciate createClient with right options
+  // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "12.2.12 (cd3cf9e)"
+    PostgrestVersion: "13.0.4"
   }
   public: {
     Tables: {
-      feature_requests: {
+      document_metadata: {
         Row: {
-          created_at: string
-          description: string
+          created_at: string | null
           id: string
-          image_url: string | null
-          priority: string | null
-          status: string | null
-          title: string
-          updated_at: string
-          user_id: string
+          schema: string | null
+          title: string | null
+          url: string | null
         }
         Insert: {
-          created_at?: string
-          description: string
-          id?: string
-          image_url?: string | null
-          priority?: string | null
-          status?: string | null
-          title: string
-          updated_at?: string
-          user_id: string
-        }
-        Update: {
-          created_at?: string
-          description?: string
-          id?: string
-          image_url?: string | null
-          priority?: string | null
-          status?: string | null
-          title?: string
-          updated_at?: string
-          user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "feature_requests_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["user_id"]
-          },
-        ]
-      }
-      organization_user_access: {
-        Row: {
-          assistant_id: string
-          assistant_name: string
-          created_at: string
-          email: string
+          created_at?: string | null
           id: string
-          organization_id: string
-          updated_at: string
-          user_id: string
-        }
-        Insert: {
-          assistant_id: string
-          assistant_name: string
-          created_at?: string
-          email: string
-          id?: string
-          organization_id: string
-          updated_at?: string
-          user_id: string
+          schema?: string | null
+          title?: string | null
+          url?: string | null
         }
         Update: {
-          assistant_id?: string
-          assistant_name?: string
-          created_at?: string
-          email?: string
+          created_at?: string | null
           id?: string
-          organization_id?: string
-          updated_at?: string
-          user_id?: string
+          schema?: string | null
+          title?: string | null
+          url?: string | null
         }
         Relationships: []
       }
-      profiles: {
+      document_rows: {
         Row: {
-          avatar_url: string | null
-          bio: string | null
-          cover_url: string | null
-          created_at: string
-          email: string | null
-          full_name: string | null
-          github_url: string | null
-          id: string
-          is_admin: boolean
-          linkedin_url: string | null
-          location: string | null
-          phone_number: string | null
-          twitter_url: string | null
-          updated_at: string
-          user_id: string
-          username: string | null
+          dataset_id: string | null
+          id: number
+          row_data: Json | null
         }
         Insert: {
-          avatar_url?: string | null
-          bio?: string | null
-          cover_url?: string | null
-          created_at?: string
-          email?: string | null
-          full_name?: string | null
-          github_url?: string | null
-          id?: string
-          is_admin?: boolean
-          linkedin_url?: string | null
-          location?: string | null
-          phone_number?: string | null
-          twitter_url?: string | null
-          updated_at?: string
-          user_id: string
-          username?: string | null
+          dataset_id?: string | null
+          id?: number
+          row_data?: Json | null
         }
         Update: {
-          avatar_url?: string | null
-          bio?: string | null
-          cover_url?: string | null
-          created_at?: string
-          email?: string | null
-          full_name?: string | null
-          github_url?: string | null
-          id?: string
-          is_admin?: boolean
-          linkedin_url?: string | null
-          location?: string | null
-          phone_number?: string | null
-          twitter_url?: string | null
-          updated_at?: string
-          user_id?: string
-          username?: string | null
-        }
-        Relationships: []
-      }
-      user_api_access: {
-        Row: {
-          active: boolean
-          api_key: string | null
-          api_key_id: string
-          created_at: string
-          granted_by_user_id: string
-          granted_to_user_id: string
-          id: string
-          organization_name: string | null
-          updated_at: string
-        }
-        Insert: {
-          active?: boolean
-          api_key?: string | null
-          api_key_id: string
-          created_at?: string
-          granted_by_user_id: string
-          granted_to_user_id: string
-          id?: string
-          organization_name?: string | null
-          updated_at?: string
-        }
-        Update: {
-          active?: boolean
-          api_key?: string | null
-          api_key_id?: string
-          created_at?: string
-          granted_by_user_id?: string
-          granted_to_user_id?: string
-          id?: string
-          organization_name?: string | null
-          updated_at?: string
+          dataset_id?: string | null
+          id?: number
+          row_data?: Json | null
         }
         Relationships: [
           {
-            foreignKeyName: "user_api_access_api_key_id_fkey"
-            columns: ["api_key_id"]
+            foreignKeyName: "document_rows_dataset_id_fkey"
+            columns: ["dataset_id"]
             isOneToOne: false
-            referencedRelation: "vapi_api_keys"
+            referencedRelation: "document_metadata"
             referencedColumns: ["id"]
           },
         ]
       }
-      user_integrations: {
+      documents: {
         Row: {
-          access_token: string | null
-          connection_id: string
-          created_at: string
-          id: string
+          content: string | null
+          embedding: string | null
+          id: number
           metadata: Json | null
-          provider: string
-          provider_config_key: string | null
-          raw_token_response: Json | null
-          refresh_token: string | null
-          updated_at: string
-          user_id: string
         }
         Insert: {
-          access_token?: string | null
-          connection_id: string
-          created_at?: string
-          id?: string
+          content?: string | null
+          embedding?: string | null
+          id?: number
           metadata?: Json | null
-          provider: string
-          provider_config_key?: string | null
-          raw_token_response?: Json | null
-          refresh_token?: string | null
-          updated_at?: string
-          user_id: string
         }
         Update: {
-          access_token?: string | null
-          connection_id?: string
-          created_at?: string
-          id?: string
+          content?: string | null
+          embedding?: string | null
+          id?: number
           metadata?: Json | null
-          provider?: string
-          provider_config_key?: string | null
-          raw_token_response?: Json | null
-          refresh_token?: string | null
-          updated_at?: string
-          user_id?: string
         }
         Relationships: []
       }
-      vapi_api_keys: {
+      memories: {
         Row: {
-          api_key: string
-          created_at: string
-          id: string
-          organization_id: string | null
-          organization_name: string | null
-          updated_at: string
-          user_id: string
+          content: string | null
+          embedding: string | null
+          id: number
+          metadata: Json | null
         }
         Insert: {
-          api_key: string
-          created_at?: string
-          id?: string
-          organization_id?: string | null
-          organization_name?: string | null
-          updated_at?: string
-          user_id: string
+          content?: string | null
+          embedding?: string | null
+          id?: number
+          metadata?: Json | null
         }
         Update: {
-          api_key?: string
-          created_at?: string
-          id?: string
-          organization_id?: string | null
-          organization_name?: string | null
-          updated_at?: string
-          user_id?: string
+          content?: string | null
+          embedding?: string | null
+          id?: number
+          metadata?: Json | null
+        }
+        Relationships: []
+      }
+      n8n_chat_histories: {
+        Row: {
+          id: number
+          message: Json
+          session_id: string
+        }
+        Insert: {
+          id?: number
+          message: Json
+          session_id: string
+        }
+        Update: {
+          id?: number
+          message?: Json
+          session_id?: string
         }
         Relationships: []
       }
@@ -269,9 +129,115 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      is_current_user_admin: {
-        Args: Record<PropertyKey, never>
-        Returns: boolean
+      binary_quantize: {
+        Args: { "": string } | { "": unknown }
+        Returns: unknown
+      }
+      halfvec_avg: {
+        Args: { "": number[] }
+        Returns: unknown
+      }
+      halfvec_out: {
+        Args: { "": unknown }
+        Returns: unknown
+      }
+      halfvec_send: {
+        Args: { "": unknown }
+        Returns: string
+      }
+      halfvec_typmod_in: {
+        Args: { "": unknown[] }
+        Returns: number
+      }
+      hnsw_bit_support: {
+        Args: { "": unknown }
+        Returns: unknown
+      }
+      hnsw_halfvec_support: {
+        Args: { "": unknown }
+        Returns: unknown
+      }
+      hnsw_sparsevec_support: {
+        Args: { "": unknown }
+        Returns: unknown
+      }
+      hnswhandler: {
+        Args: { "": unknown }
+        Returns: unknown
+      }
+      ivfflat_bit_support: {
+        Args: { "": unknown }
+        Returns: unknown
+      }
+      ivfflat_halfvec_support: {
+        Args: { "": unknown }
+        Returns: unknown
+      }
+      ivfflathandler: {
+        Args: { "": unknown }
+        Returns: unknown
+      }
+      l2_norm: {
+        Args: { "": unknown } | { "": unknown }
+        Returns: number
+      }
+      l2_normalize: {
+        Args: { "": string } | { "": unknown } | { "": unknown }
+        Returns: unknown
+      }
+      match_documents: {
+        Args: { filter?: Json; match_count?: number; query_embedding: string }
+        Returns: {
+          content: string
+          id: number
+          metadata: Json
+          similarity: number
+        }[]
+      }
+      match_memories: {
+        Args: { filter?: Json; match_count?: number; query_embedding: string }
+        Returns: {
+          content: string
+          id: number
+          metadata: Json
+          similarity: number
+        }[]
+      }
+      sparsevec_out: {
+        Args: { "": unknown }
+        Returns: unknown
+      }
+      sparsevec_send: {
+        Args: { "": unknown }
+        Returns: string
+      }
+      sparsevec_typmod_in: {
+        Args: { "": unknown[] }
+        Returns: number
+      }
+      vector_avg: {
+        Args: { "": number[] }
+        Returns: string
+      }
+      vector_dims: {
+        Args: { "": string } | { "": unknown }
+        Returns: number
+      }
+      vector_norm: {
+        Args: { "": string }
+        Returns: number
+      }
+      vector_out: {
+        Args: { "": string }
+        Returns: unknown
+      }
+      vector_send: {
+        Args: { "": string }
+        Returns: string
+      }
+      vector_typmod_in: {
+        Args: { "": unknown[] }
+        Returns: number
       }
     }
     Enums: {
