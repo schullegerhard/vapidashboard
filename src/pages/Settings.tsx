@@ -17,7 +17,7 @@ const Settings = () => {
   const { data: profile } = useProfile();
 
   // Check if user is admin
-  const isAdmin = profile?.is_admin || false;
+  const isAdmin = false; // Admin functionality disabled
 
   // Render content for each menu item
   const renderMenuContent = () => {
