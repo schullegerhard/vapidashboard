@@ -32,6 +32,8 @@ const Index = () => {
 
   const handlePasswordLogin = () => {
     if (password === 'harsh') {
+      // Store a simple auth flag in localStorage for bypass
+      localStorage.setItem('bypass_auth', 'true');
       navigate('/dashboard');
     } else {
       toast({

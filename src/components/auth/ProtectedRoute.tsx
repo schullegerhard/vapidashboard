@@ -8,6 +8,9 @@ interface ProtectedRouteProps {
 
 const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
   const { user, loading } = useAuth();
+  
+  // Check for bypass auth flag
+  const bypassAuth = localStorage.getItem('bypass_auth') === 'true';
 
   if (loading) {
     return (
@@ -20,7 +23,7 @@ const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
     );
   }
 
-  if (!user) {
+  if (!user && !bypassAuth) {
     return <Navigate to="/" replace />;
   }
 
