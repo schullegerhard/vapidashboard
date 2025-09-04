@@ -2,7 +2,7 @@
 
 ## Project info
 
-**URL**: https://lovable.dev/projects/40292a5d-cffd-4860-9780-e18bc8f16ce4
+**URL**: https://lovable.dev/projects/c5343bcc-1378-4b1e-971b-f56b2ad90603
 
 ## How can I edit this code?
 
@@ -10,7 +10,7 @@ There are several ways of editing your application.
 
 **Use Lovable**
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/40292a5d-cffd-4860-9780-e18bc8f16ce4) and start prompting.
+Simply visit the [Lovable Project](https://lovable.dev/projects/c5343bcc-1378-4b1e-971b-f56b2ad90603) and start prompting.
 
 Changes made via Lovable will be committed automatically to this repo.
 
@@ -62,7 +62,7 @@ This project is built with:
 
 ## How can I deploy this project?
 
-Simply open [Lovable](https://lovable.dev/projects/40292a5d-cffd-4860-9780-e18bc8f16ce4) and click on Share -> Publish.
+Simply open [Lovable](https://lovable.dev/projects/c5343bcc-1378-4b1e-971b-f56b2ad90603) and click on Share -> Publish.
 
 ## Can I connect a custom domain to my Lovable project?
 
