@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { RefreshCw } from 'lucide-react';
-import { AppSidebar, ApiKeyProvider } from '@/components/AppSidebar';
+import { AppSidebar } from '@/components/AppSidebar';
 import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
 import GoogleCalendarIntegration from '@/components/integrations/GoogleCalendarIntegration';

@@ -11,17 +11,14 @@ export function useProfile() {
         throw new Error('User not authenticated');
       }
 
-      const { data, error } = await supabase
-        .from('profiles')
-        .select('*')
-        .eq('user_id', user.id)
-        .maybeSingle();
-      
-      if (error) {
-        throw error;
-      }
-      
-      return data;
+      // Return minimal profile data since profiles table doesn't exist
+      return {
+        id: user.id,
+        user_id: user.id,
+        email: user.email,
+        full_name: user.user_metadata?.full_name || '',
+        created_at: user.created_at
+      };
     },
   });
 }

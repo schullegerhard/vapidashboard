@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AppSidebar, ApiKeyProvider } from "@/components/AppSidebar";
+import { AppSidebar } from "@/components/AppSidebar";
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import { useParams } from 'react-router-dom';
 import KnowledgeBasesList from './KnowledgeBasesList';
@@ -19,16 +19,14 @@ const Knowledge = () => {
   // If there's an ID in the URL, show the upload page
   if (id) {
     return (
-      <ApiKeyProvider>
-        <SidebarProvider>
-          <div className="flex h-screen w-full">
-            <AppSidebar />
-            <SidebarInset className="flex-1">
-              <UploadKnowledge />
-            </SidebarInset>
-          </div>
-        </SidebarProvider>
-      </ApiKeyProvider>
+      <SidebarProvider>
+        <div className="flex h-screen w-full">
+          <AppSidebar />
+          <SidebarInset className="flex-1">
+            <UploadKnowledge />
+          </SidebarInset>
+        </div>
+      </SidebarProvider>
     );
   }
 
@@ -84,16 +82,14 @@ const Knowledge = () => {
   };
 
   return (
-    <ApiKeyProvider>
-      <SidebarProvider>
-        <div className="flex h-screen w-full">
-          <AppSidebar />
-          <SidebarInset className="flex-1">
-            {renderCurrentView()}
-          </SidebarInset>
-        </div>
-      </SidebarProvider>
-    </ApiKeyProvider>
+    <SidebarProvider>
+      <div className="flex h-screen w-full">
+        <AppSidebar />
+        <SidebarInset className="flex-1">
+          {renderCurrentView()}
+        </SidebarInset>
+      </div>
+    </SidebarProvider>
   );
 };
 

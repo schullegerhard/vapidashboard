@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AppSidebar, ApiKeyProvider } from "@/components/AppSidebar";
+import { AppSidebar } from "@/components/AppSidebar";
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import CampaignsList from './CampaignsList';
 import CreateCampaign from './CreateCampaign';
@@ -28,26 +28,24 @@ const Outbound = () => {
   };
 
   return (
-    <ApiKeyProvider>
-      <SidebarProvider>
-        <div className="flex h-screen w-full">
-          <AppSidebar />
-          <SidebarInset className="flex-1">
-            {currentView === 'list' ? (
-              <CampaignsList
-                onCreateCampaign={handleCreateCampaign} 
-                refreshTrigger={refreshTrigger}
-              />
-            ) : (
-              <CreateCampaign 
-                onBack={handleBackToList}
-                onCampaignCreated={handleCampaignCreated}
-              />
-            )}
-          </SidebarInset>
-        </div>
-      </SidebarProvider>
-    </ApiKeyProvider>
+    <SidebarProvider>
+      <div className="flex h-screen w-full">
+        <AppSidebar />
+        <SidebarInset className="flex-1">
+          {currentView === 'list' ? (
+            <CampaignsList
+              onCreateCampaign={handleCreateCampaign} 
+              refreshTrigger={refreshTrigger}
+            />
+          ) : (
+            <CreateCampaign 
+              onBack={handleBackToList}
+              onCampaignCreated={handleCampaignCreated}
+            />
+          )}
+        </SidebarInset>
+      </div>
+    </SidebarProvider>
   );
 };
 

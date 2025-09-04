@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AppSidebar, ApiKeyProvider } from "@/components/AppSidebar";
+import { AppSidebar } from "@/components/AppSidebar";
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import VapiAssistanceLayout from '@/components/assistants/VapiAssistanceLayout';
 
@@ -11,19 +11,17 @@ const Assistants = () => {
   };
 
   return (
-    <ApiKeyProvider>
-      <SidebarProvider defaultOpen={false}>
-        <div className="flex h-screen w-full">
-          <AppSidebar />
-          <SidebarInset className="flex-1">
-          <VapiAssistanceLayout 
-            isCollapsed={isVapiSidebarCollapsed}
-            onToggle={toggleVapiSidebar}
-          />
-          </SidebarInset>
-        </div>
-      </SidebarProvider>
-    </ApiKeyProvider>
+    <SidebarProvider defaultOpen={false}>
+      <div className="flex h-screen w-full">
+        <AppSidebar />
+        <SidebarInset className="flex-1">
+        <VapiAssistanceLayout 
+          isCollapsed={isVapiSidebarCollapsed}
+          onToggle={toggleVapiSidebar}
+        />
+        </SidebarInset>
+      </div>
+    </SidebarProvider>
   );
 };
 

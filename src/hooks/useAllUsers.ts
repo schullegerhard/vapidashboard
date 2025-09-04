@@ -5,16 +5,8 @@ export function useAllUsers() {
   return useQuery({
     queryKey: ['allUsers'],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from('profiles')
-        .select('*')
-        .order('created_at', { ascending: false });
-      
-      if (error) {
-        throw error;
-      }
-      
-      return data;
+      // Return empty array since profiles table doesn't exist
+      return [];
     },
   });
 }

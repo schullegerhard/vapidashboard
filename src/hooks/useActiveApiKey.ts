@@ -1,4 +1,4 @@
-import { useApiKeyContext } from '@/components/AppSidebar';
+// Simplified hook without API key context
 import { useVapiApiKeys } from '@/hooks/useVapiApiKey';
 import { useUserApiKeys } from '@/hooks/useUserApiKeys';
 import { useAuth } from '@/hooks/useAuth';
@@ -41,7 +41,8 @@ function useGrantedApiKeys() {
 }
 
 export function useActiveApiKey() {
-  const { activeApiKey } = useApiKeyContext();
+  // Return null since we don't have API key context anymore
+  const activeApiKey = null;
   const { user } = useAuth();
   const { data: userApiKeys } = useVapiApiKeys();
   const { data: grantedApiKeys } = useGrantedApiKeys();
