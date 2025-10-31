@@ -154,6 +154,297 @@ export type Database = {
         }
         Relationships: []
       }
+      vapi_assistants: {
+        Row: {
+          created_at: string
+          end_call_message: string | null
+          first_message: string | null
+          first_message_mode: string | null
+          id: string
+          is_server_url_secret_set: boolean | null
+          max_duration_seconds: number | null
+          model: Json
+          name: string
+          org_id: string
+          silence_timeout_seconds: number | null
+          transcriber: Json
+          updated_at: string
+          voice: Json
+          voicemail_message: string | null
+        }
+        Insert: {
+          created_at?: string
+          end_call_message?: string | null
+          first_message?: string | null
+          first_message_mode?: string | null
+          id: string
+          is_server_url_secret_set?: boolean | null
+          max_duration_seconds?: number | null
+          model: Json
+          name: string
+          org_id: string
+          silence_timeout_seconds?: number | null
+          transcriber: Json
+          updated_at?: string
+          voice: Json
+          voicemail_message?: string | null
+        }
+        Update: {
+          created_at?: string
+          end_call_message?: string | null
+          first_message?: string | null
+          first_message_mode?: string | null
+          id?: string
+          is_server_url_secret_set?: boolean | null
+          max_duration_seconds?: number | null
+          model?: Json
+          name?: string
+          org_id?: string
+          silence_timeout_seconds?: number | null
+          transcriber?: Json
+          updated_at?: string
+          voice?: Json
+          voicemail_message?: string | null
+        }
+        Relationships: []
+      }
+      vapi_calls: {
+        Row: {
+          analysis: Json | null
+          artifact: Json | null
+          assistant_id: string | null
+          audio: Json | null
+          campaign_id: string | null
+          cost: number | null
+          cost_breakdown: Json | null
+          costs: Json | null
+          created_at: string
+          customer: Json | null
+          ended_at: string | null
+          ended_reason: string | null
+          id: string
+          messages: Json | null
+          org_id: string
+          phone_call_provider: string | null
+          phone_call_provider_id: string | null
+          phone_number_id: string | null
+          recording_url: string | null
+          squad_id: string | null
+          started_at: string | null
+          status: string
+          stereo_recording_url: string | null
+          summary: string | null
+          transcript: string | null
+          type: string
+          updated_at: string
+          video: Json | null
+        }
+        Insert: {
+          analysis?: Json | null
+          artifact?: Json | null
+          assistant_id?: string | null
+          audio?: Json | null
+          campaign_id?: string | null
+          cost?: number | null
+          cost_breakdown?: Json | null
+          costs?: Json | null
+          created_at?: string
+          customer?: Json | null
+          ended_at?: string | null
+          ended_reason?: string | null
+          id: string
+          messages?: Json | null
+          org_id: string
+          phone_call_provider?: string | null
+          phone_call_provider_id?: string | null
+          phone_number_id?: string | null
+          recording_url?: string | null
+          squad_id?: string | null
+          started_at?: string | null
+          status: string
+          stereo_recording_url?: string | null
+          summary?: string | null
+          transcript?: string | null
+          type: string
+          updated_at?: string
+          video?: Json | null
+        }
+        Update: {
+          analysis?: Json | null
+          artifact?: Json | null
+          assistant_id?: string | null
+          audio?: Json | null
+          campaign_id?: string | null
+          cost?: number | null
+          cost_breakdown?: Json | null
+          costs?: Json | null
+          created_at?: string
+          customer?: Json | null
+          ended_at?: string | null
+          ended_reason?: string | null
+          id?: string
+          messages?: Json | null
+          org_id?: string
+          phone_call_provider?: string | null
+          phone_call_provider_id?: string | null
+          phone_number_id?: string | null
+          recording_url?: string | null
+          squad_id?: string | null
+          started_at?: string | null
+          status?: string
+          stereo_recording_url?: string | null
+          summary?: string | null
+          transcript?: string | null
+          type?: string
+          updated_at?: string
+          video?: Json | null
+        }
+        Relationships: []
+      }
+      vapi_campaigns: {
+        Row: {
+          assistant_id: string | null
+          called_contacts: number | null
+          created_at: string
+          csv_file_id: string | null
+          ended_at: string | null
+          failed_calls: number | null
+          id: string
+          name: string
+          org_id: string
+          phone_number_id: string | null
+          scheduled_at: string | null
+          settings: Json | null
+          started_at: string | null
+          status: string
+          successful_calls: number | null
+          total_contacts: number | null
+          total_cost: number | null
+          type: string
+          updated_at: string
+        }
+        Insert: {
+          assistant_id?: string | null
+          called_contacts?: number | null
+          created_at?: string
+          csv_file_id?: string | null
+          ended_at?: string | null
+          failed_calls?: number | null
+          id: string
+          name: string
+          org_id: string
+          phone_number_id?: string | null
+          scheduled_at?: string | null
+          settings?: Json | null
+          started_at?: string | null
+          status: string
+          successful_calls?: number | null
+          total_contacts?: number | null
+          total_cost?: number | null
+          type: string
+          updated_at?: string
+        }
+        Update: {
+          assistant_id?: string | null
+          called_contacts?: number | null
+          created_at?: string
+          csv_file_id?: string | null
+          ended_at?: string | null
+          failed_calls?: number | null
+          id?: string
+          name?: string
+          org_id?: string
+          phone_number_id?: string | null
+          scheduled_at?: string | null
+          settings?: Json | null
+          started_at?: string | null
+          status?: string
+          successful_calls?: number | null
+          total_contacts?: number | null
+          total_cost?: number | null
+          type?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      vapi_chat_logs: {
+        Row: {
+          created_at: string
+          id: string
+          messages: Json
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id: string
+          messages: Json
+          status: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          messages?: Json
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      vapi_phone_numbers: {
+        Row: {
+          cost: number | null
+          created_at: string
+          enabled: boolean | null
+          id: string
+          inbound_enabled: boolean | null
+          metadata: Json | null
+          name: string | null
+          number: string
+          org_id: string
+          outbound_enabled: boolean | null
+          provider: string
+          provider_account_id: string | null
+          provider_application_id: string | null
+          updated_at: string
+          voicemail_enabled: boolean | null
+        }
+        Insert: {
+          cost?: number | null
+          created_at?: string
+          enabled?: boolean | null
+          id: string
+          inbound_enabled?: boolean | null
+          metadata?: Json | null
+          name?: string | null
+          number: string
+          org_id: string
+          outbound_enabled?: boolean | null
+          provider: string
+          provider_account_id?: string | null
+          provider_application_id?: string | null
+          updated_at?: string
+          voicemail_enabled?: boolean | null
+        }
+        Update: {
+          cost?: number | null
+          created_at?: string
+          enabled?: boolean | null
+          id?: string
+          inbound_enabled?: boolean | null
+          metadata?: Json | null
+          name?: string | null
+          number?: string
+          org_id?: string
+          outbound_enabled?: boolean | null
+          provider?: string
+          provider_account_id?: string | null
+          provider_application_id?: string | null
+          updated_at?: string
+          voicemail_enabled?: boolean | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
