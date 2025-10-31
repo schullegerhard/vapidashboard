@@ -18,6 +18,7 @@ import { useVapiDashboard, useVapiAssistants, useVapiCallLogs } from '@/services
 import { useVapiCallAnalysis } from '@/hooks/useVapiCallAnalysis';
 import { useDashboardRefresh } from '@/contexts/DashboardRefreshContext';
 import { RefreshButton } from './shared/RefreshButton';
+import { SyncButton } from './shared/SyncButton';
 import CallDetailsPanel from './callLogs/CallDetailsPanel';
 
 const Overview = () => {
@@ -402,6 +403,7 @@ const Overview = () => {
               <SelectItem value="90">Last 3 Months</SelectItem>
             </SelectContent>
           </Select>
+          <SyncButton disabled={loading} />
           <RefreshButton disabled={loading} />
         </div>
       </div>
