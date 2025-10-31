@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from './useAuth';
 import { useToast } from './use-toast';
+import { supabase } from '@/integrations/supabase/client';
 
 interface VapiApiKey {
   id: string;
@@ -16,8 +17,13 @@ export function useVapiApiKeys() {
   return useQuery({
     queryKey: ['vapiApiKeys'],
     queryFn: async () => {
-      // Mock implementation - API keys functionality disabled
-      return [] as VapiApiKey[];
+      const { data, error } = await supabase
+        .from('vapi_api_keys')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) throw error;
+      return data as VapiApiKey[];
     },
   });
 }
@@ -28,14 +34,25 @@ export function useSaveVapiApiKey() {
   
   return useMutation({
     mutationFn: async ({ apiKey, organizationName }: { apiKey: string; organizationName?: string }) => {
-      // Mock implementation - save API key functionality disabled
-      return null;
+      const userId = 'bypass-user';
+      const { data, error } = await supabase
+        .from('vapi_api_keys')
+        .insert({
+          user_id: userId,
+          api_key: apiKey,
+          organization_name: organizationName,
+        })
+        .select()
+        .single();
+
+      if (error) throw error;
+      return data;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['vapiApiKeys'] });
       toast({
         title: "Success",
-        description: "Organization added successfully",
+        description: "API key saved successfully",
       });
     },
     onError: (error: any) => {
@@ -54,20 +71,24 @@ export function useDeleteVapiApiKey() {
   
   return useMutation({
     mutationFn: async (id: string) => {
-      // Mock implementation - delete API key functionality disabled
-      return null;
+      const { error } = await supabase
+        .from('vapi_api_keys')
+        .delete()
+        .eq('id', id);
+
+      if (error) throw error;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['vapiApiKeys'] });
       toast({
         title: "Success",
-        description: "Organization deleted successfully",
+        description: "API key deleted successfully",
       });
     },
     onError: (error: any) => {
       toast({
         title: "Error",
-        description: `Failed to delete organization: ${error.message}`,
+        description: `Failed to delete API key: ${error.message}`,
         variant: "destructive",
       });
     },
