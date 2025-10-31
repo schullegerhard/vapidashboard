@@ -14,6 +14,106 @@ export type Database = {
   }
   public: {
     Tables: {
+      call_analysis: {
+        Row: {
+          analysis_id: string
+          call_id: string
+          extracted_entities: Json | null
+          sentiment_label: string | null
+          sentiment_score: number | null
+          summary: string | null
+        }
+        Insert: {
+          analysis_id?: string
+          call_id: string
+          extracted_entities?: Json | null
+          sentiment_label?: string | null
+          sentiment_score?: number | null
+          summary?: string | null
+        }
+        Update: {
+          analysis_id?: string
+          call_id?: string
+          extracted_entities?: Json | null
+          sentiment_label?: string | null
+          sentiment_score?: number | null
+          summary?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fk_call_analysis"
+            columns: ["call_id"]
+            isOneToOne: true
+            referencedRelation: "calls"
+            referencedColumns: ["call_id"]
+          },
+        ]
+      }
+      calls: {
+        Row: {
+          call_id: string
+          call_outcome: string | null
+          call_source: string
+          client_id: string
+          duration_seconds: number | null
+          end_time: string | null
+          start_time: string
+        }
+        Insert: {
+          call_id?: string
+          call_outcome?: string | null
+          call_source: string
+          client_id: string
+          duration_seconds?: number | null
+          end_time?: string | null
+          start_time?: string
+        }
+        Update: {
+          call_id?: string
+          call_outcome?: string | null
+          call_source?: string
+          client_id?: string
+          duration_seconds?: number | null
+          end_time?: string | null
+          start_time?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fk_client"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["client_id"]
+          },
+        ]
+      }
+      clients: {
+        Row: {
+          client_id: string
+          email: string | null
+          first_seen: string
+          full_name: string | null
+          last_seen: string
+          phone_number: string
+        }
+        Insert: {
+          client_id?: string
+          email?: string | null
+          first_seen?: string
+          full_name?: string | null
+          last_seen?: string
+          phone_number: string
+        }
+        Update: {
+          client_id?: string
+          email?: string | null
+          first_seen?: string
+          full_name?: string | null
+          last_seen?: string
+          phone_number?: string
+        }
+        Relationships: []
+      }
       document_metadata: {
         Row: {
           created_at: string | null
@@ -123,6 +223,32 @@ export type Database = {
           session_id?: string
         }
         Relationships: []
+      }
+      transcripts: {
+        Row: {
+          call_id: string
+          full_transcript: string
+          transcript_id: string
+        }
+        Insert: {
+          call_id: string
+          full_transcript: string
+          transcript_id?: string
+        }
+        Update: {
+          call_id?: string
+          full_transcript?: string
+          transcript_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fk_call_transcript"
+            columns: ["call_id"]
+            isOneToOne: true
+            referencedRelation: "calls"
+            referencedColumns: ["call_id"]
+          },
+        ]
       }
       vapi_api_keys: {
         Row: {
